@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vistoria Paulinho</title>
+  <meta name="apple-mobile-web-app-title" content="Vistoria Paulinho" />
+  <meta name="application-name" content="Vistoria Paulinho" />
+  <meta name="theme-color" content="#0f2b46" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f2b46'/%3E%3Ccircle cx='64' cy='64' r='46' fill='%230ea5e9' opacity='0.18'/%3E%3Cpath d='M26 78l8-24c2-6 8-10 14-10h32c6 0 12 4 14 10l8 24c3 2 4 5 4 8v10a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6v-4H42v4a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V86c0-3 1-6 4-8zm16-24l-5 16h54l-5-16a6 6 0 0 0-6-4H48a6 6 0 0 0-6 4z' fill='%23ffffff'/%3E%3Ccircle cx='39' cy='83' r='5' fill='%230ea5e9'/%3E%3Ccircle cx='89' cy='83' r='5' fill='%230ea5e9'/%3E%3Cpath d='M96 24c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f2b46'/%3E%3Cpath d='M26 78l8-24c2-6 8-10 14-10h32c6 0 12 4 14 10l8 24c3 2 4 5 4 8v10a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6v-4H42v4a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V86c0-3 1-6 4-8zm16-24l-5 16h54l-5-16a6 6 0 0 0-6-4H48a6 6 0 0 0-6 4z' fill='%23ffffff'/%3E%3Ccircle cx='39' cy='83' r='5' fill='%230ea5e9'/%3E%3Ccircle cx='89' cy='83' r='5' fill='%230ea5e9'/%3E%3Cpath d='M96 24c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f2b46;
+      --primary-light: #1e4976;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+      line-height: 1.4;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 16px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 43, 70, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { font-size: 11px; opacity: 0.85; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      max-width: 760px;
+      margin: 12px auto 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      transition: 0.15s;
+    }
+    .tab-btn.active { background: #fff; color: var(--primary); }
+
+    main {
+      max-width: 760px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-small {
+      background: #e0f2fe;
+      color: var(--accent-dark);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .quick-types { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:active, .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .check-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item.has-alert {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    .item-name {
+      font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .alert-badge {
+      display: none;
+      background: var(--danger); color: #fff;
+      font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 20px; text-transform: uppercase;
+    }
+    .check-item.has-alert .alert-badge { display: inline-block; }
+
+    .q-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .toggle-group { display: flex; gap: 6px; }
+    .toggle-btn {
+      min-width: 66px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toggle-btn.selected-ok {
+      background: var(--ok-bg); color: var(--ok); border-color: var(--ok);
+    }
+    .toggle-btn.selected-bad {
+      background: var(--danger-bg); color: var(--danger); border-color: var(--danger);
+    }
+
+    .obs-input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #f8fafc;
+      margin-top: 4px;
+    }
+
+    /* Fotos */
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .photo-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--accent);
+      background: #f0f9ff;
+      color: var(--accent-dark);
+      font-size: 13px; font-weight: 700;
+      cursor: pointer;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .photo-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .photo-card img {
+      width: 100%; height: 120px; object-fit: cover; display: block; cursor: pointer;
+    }
+    .photo-del {
+      position: absolute; top: 6px; right: 6px;
+      width: 26px; height: 26px; border-radius: 50%;
+      border: none; background: rgba(220, 38, 38, 0.92); color: #fff;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .photo-card input {
+      width: 100%; border: none; border-top: 1px solid var(--border);
+      padding: 7px 8px; font-size: 12px; outline: none;
+    }
+    .empty-msg {
+      text-align: center; color: var(--muted); font-size: 13px; padding: 14px 8px;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-inner {
+      max-width: 760px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    }
+    .action-btn {
+      border: none; border-radius: 10px;
+      padding: 12px 8px;
+      font-size: 12.5px; font-weight: 800;
+      cursor: pointer; color: #fff;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-save { background: var(--primary); }
+    .btn-pdf { background: var(--accent-dark); }
+    .btn-report { background: var(--whatsapp); }
+
+    /* History */
+    .hist-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .hist-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 4px;
+    }
+    .hist-plate { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .hist-client { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .hist-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .hist-actions { display: flex; gap: 8px; }
+    .hist-actions button {
+      flex: 1; padding: 8px; border-radius: 8px; border: none;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-open { background: #e0f2fe; color: var(--accent-dark); }
+    .btn-del { background: #fee2e2; color: var(--danger); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100; padding: 16px;
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px;
+      width: 100%; max-width: 520px; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 16px; background: var(--primary); color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-head h3 { font-size: 15px; }
+    .modal-close {
+      background: rgba(255,255,255,0.2); color: #fff;
+      border: none; width: 30px; height: 30px; border-radius: 50%;
+      font-weight: 800; cursor: pointer;
+    }
+    .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
+    .report-text {
+      width: 100%; height: 220px;
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-family: monospace; font-size: 12.5px;
+      background: #f8fafc; resize: none;
+    }
+    .modal-foot {
+      padding: 12px 14px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .modal-foot button {
+      padding: 11px 10px; border: none; border-radius: 10px;
+      font-size: 13px; font-weight: 800; cursor: pointer; color: #fff;
+    }
+    .btn-wa-pdf { background: #15803d; grid-column: span 2; }
+    .btn-wa-text { background: #22c55e; }
+    .btn-copy { background: var(--primary); }
+    .btn-print-modal { background: var(--accent-dark); grid-column: span 2; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff;
+      padding: 10px 18px; border-radius: 30px;
+      font-size: 13px; font-weight: 700;
+      z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+      max-width: 90%; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Lightbox */
+    #lightbox img { max-width: 100%; max-height: 78vh; border-radius: 10px; }
+
+    /* Print A4 */
+    #print-area { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, main, .bottom-bar, .modal-backdrop, .toast { display: none !important; }
+      #print-area { display: block !important; padding: 14px; color: #000; }
+      .p-header { text-align: center; border-bottom: 2px solid #0f2b46; padding-bottom: 8px; margin-bottom: 12px; }
+      .p-header h1 { font-size: 20px; color: #0f2b46; }
+      .p-info { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; margin-bottom: 12px; border: 1px solid #cbd5e1; padding: 8px; }
+      .p-sec { font-size: 13px; font-weight: 800; background: #e2e8f0; padding: 5px 8px; margin: 10px 0 4px; }
+      .p-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      .p-table th, .p-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+      .p-alert { color: #b91c1c; font-weight: 800; }
+      .p-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+      .p-photo-box { border: 1px solid #cbd5e1; padding: 6px; page-break-inside: avoid; }
+      .p-photo-box img { width: 100%; height: 170px; object-fit: cover; display: block; }
+      .p-photo-box p { font-size: 11px; margin-top: 4px; }
+      .p-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 32px; text-align: center; font-size: 12px; }
+      .p-line { border-top: 1px solid #000; padding-top: 5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-left">
+        <div class="brand-icon">🚗</div>
+        <div>
+          <h1>Lava Rápido O Paulinho</h1>
+          <p>Lavagem em Geral e Higienização • Lista de Recebimento</p>
+        </div>
+      </div>
+      <button class="btn-small" onclick="resetForm()">Nova</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-form" onclick="switchTab('form')">📋 Nova Vistoria</button>
+      <button class="tab-btn" id="tab-hist" onclick="switchTab('hist')">🗂️ Histórico (<span id="hist-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- FORM VIEW -->
+    <div id="view-form">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Dados do Veículo</span>
+        </div>
+        <div class="field">
+          <label for="v-cliente">Nome do Cliente</label>
+          <input type="text" id="v-cliente" placeholder="Ex: João da Silva" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="v-data">Data</label>
+            <input type="date" id="v-data" />
+          </div>
+          <div class="field">
+            <label for="v-placa">Placa</label>
+            <input type="text" id="v-placa" placeholder="ABC-1D23" maxlength="10" style="text-transform:uppercase;" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="v-tipo">Tipo de Veículo</label>
+            <input type="text" id="v-tipo" placeholder="Ex: Carro, Moto, SUV..." />
+            <div class="quick-types">
+              <button type="button" class="chip" onclick="setTipo('Carro')">Carro</button>
+              <button type="button" class="chip" onclick="setTipo('Moto')">Moto</button>
+              <button type="button" class="chip" onclick="setTipo('SUV')">SUV</button>
+              <button type="button" class="chip" onclick="setTipo('Caminhonete')">Caminhonete</button>
+              <button type="button" class="chip" onclick="setTipo('Van')">Van</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="v-cor">Cor</label>
+            <input type="text" id="v-cor" placeholder="Ex: Prata, Preto, Branco..." />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Parte Externa</span>
+          <button type="button" class="btn-small" onclick="markAllOk('externa')">✓ Tudo OK</button>
+        </div>
+        <div id="list-externa"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Lataria Externa</span>
+          <button type="button" class="btn-small" onclick="markAllOk('lataria')">✓ Tudo OK</button>
+        </div>
+        <div id="list-lataria"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Parte Interna</span>
+          <button type="button" class="btn-small" onclick="markAllOk('interna')">✓ Tudo OK</button>
+        </div>
+        <div id="list-interna"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Registro Fotográfico (<span id="photo-count">0</span>)</span>
+        </div>
+        <div class="photo-actions">
+          <label class="photo-btn">
+            📷 Tirar Foto
+            <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePhotos(this.files); this.value='';" />
+          </label>
+          <label class="photo-btn">
+            🖼️ Galeria
+            <input type="file" accept="image/*" multiple style="display:none" onchange="handlePhotos(this.files); this.value='';" />
+          </label>
+        </div>
+        <div id="photo-grid" class="photo-grid"></div>
+        <p id="photo-empty" class="empty-msg">Nenhuma foto adicionada ainda.</p>
+      </section>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div id="view-hist" style="display:none;">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Vistorias Salvas</span>
+        </div>
+        <div id="hist-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="action-btn btn-save" onclick="saveInspection()">💾 Salvar</button>
+      <button class="action-btn btn-pdf" onclick="generatePDF('download')">📄 Baixar PDF</button>
+      <button class="action-btn btn-report" onclick="openReport()">📲 WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="modal-backdrop" id="report-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Relatório da Vistoria</h3>
+        <button class="modal-close" onclick="closeModal('report-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="report-text" class="report-text" readonly></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-wa-pdf" onclick="sharePdfWhatsApp()">📤 Enviar PDF no WhatsApp</button>
+        <button class="btn-wa-text" onclick="sendWhatsAppText()">💬 Enviar Texto</button>
+        <button class="btn-copy" onclick="copyReport()">📋 Copiar Texto</button>
+        <button class="btn-print-modal" onclick="printInspection()">🖨️ Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="modal-backdrop" id="lightbox" onclick="closeModal('lightbox')">
+    <img id="lightbox-img" src="" alt="Foto" />
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div id="print-area"></div>
+
+  <script>
+    const EXTERNA_DEF = [
+      { id: 'parabrisas', name: 'PARA-BRISAS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'vidros_lat', name: 'VIDROS LATERAIS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'farois', name: 'FARÓIS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'pneus', name: 'PNEUS?', questions: [{ key: 'furado', label: 'Furado?', bad: 'SIM', def: 'NÃO' }] },
+      { id: 'retrovisor', name: 'RETROVISOR?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] }
+    ];
+
+    const LATARIA_DEF = [
+      { id: 'parachoque_diant', name: 'PARA-CHOQUE DIANTEIRO?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'parachoque_tras', name: 'PARA-CHOQUE TRASEIRO?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'capo', name: 'CAPÔ?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'teto', name: 'TETO?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'porta_diant_esq', name: 'PORTA DIANTEIRA ESQ. (MOTORISTA)?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'porta_diant_dir', name: 'PORTA DIANTEIRA DIR. (PASSAGEIRO)?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'porta_tras_esq', name: 'PORTA TRASEIRA ESQUERDA?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'porta_tras_dir', name: 'PORTA TRASEIRA DIREITA?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'paralamas_diant', name: 'PARA-LAMAS DIANTEIROS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'paralamas_tras', name: 'PARA-LAMAS TRASEIROS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'tampa_malas', name: 'TAMPA DO PORTA-MALAS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'pintura_verniz', name: 'PINTURA / VERNIZ?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] }
+    ];
+
+    const INTERNA_DEF = [
+      { id: 'capa_bancos', name: 'CAPA DOS BANCOS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'tapetes', name: 'TAPETES?', questions: [
+          { key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' },
+          { key: 'falta', label: 'Falta algum?', bad: 'SIM', def: 'NÃO' }
+        ]
+      },
+      { id: 'carpete', name: 'CARPETE DO CARRO?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'tampao_estepe', name: 'TAMPÃO DO PNEU DE ESTEPE?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'pneu_estepe', name: 'PNEU DE ESTEPE?', questions: [{ key: 'tem', label: 'Tem?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'macaco', name: 'MACACO?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'chave_roda', name: 'CHAVE DE RODA', questions: [{ key: 'tem', label: 'Tem?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'triangulo', name: 'TRIÂNGULO?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'tampao_malas', name: 'TAMPÃO DO PORTA MALAS?', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] },
+      { id: 'plasticos_int', name: 'PEÇAS DE PLÁSTICO INTERNA', questions: [{ key: 'integro', label: 'Íntegro?', bad: 'NÃO', def: 'SIM' }] }
+    ];
+
+    const ALL_DEFS = [...EXTERNA_DEF, ...LATARIA_DEF, ...INTERNA_DEF];
+    const STORAGE_KEY = 'paulinho_vistorias_v2';
+    let state = { id: null, answers: {}, obs: {}, photos: [] };
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '__/__/____';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function setTipo(val) {
+      document.getElementById('v-tipo').value = val;
+    }
+
+    function initState() {
+      state = { id: null, answers: {}, obs: {}, photos: [] };
+      ALL_DEFS.forEach(item => {
+        state.answers[item.id] = {};
+        state.obs[item.id] = '';
+        item.questions.forEach(q => { state.answers[item.id][q.key] = q.def; });
+      });
+      document.getElementById('v-cliente').value = '';
+      document.getElementById('v-data').value = todayISO();
+      document.getElementById('v-placa').value = '';
+      document.getElementById('v-tipo').value = '';
+      document.getElementById('v-cor').value = '';
+    }
+
+    function ensureDefaults() {
+      ALL_DEFS.forEach(item => {
+        if (!state.answers[item.id]) state.answers[item.id] = {};
+        if (state.obs[item.id] === undefined) state.obs[item.id] = '';
+        item.questions.forEach(q => {
+          if (!state.answers[item.id][q.key]) state.answers[item.id][q.key] = q.def;
+        });
+      });
+    }
+
+    function isAlert(item) {
+      return item.questions.some(q => state.answers[item.id]?.[q.key] === q.bad);
+    }
+
+    function getDefListByContainer(containerId) {
+      if (containerId === 'list-externa') return EXTERNA_DEF;
+      if (containerId === 'list-lataria') return LATARIA_DEF;
+      return INTERNA_DEF;
+    }
+
+    function renderGroup(defList, containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      defList.forEach(item => {
+        const alert = isAlert(item);
+        const card = document.createElement('div');
+        card.className = 'check-item' + (alert ? ' has-alert' : '');
+        card.id = 'card-' + item.id;
+
+        let html = `<div class="item-name"><span>${item.name}</span><span class="alert-badge">Atenção</span></div>`;
+        item.questions.forEach(q => {
+          const val = state.answers[item.id]?.[q.key] || q.def;
+          const simClass = val === 'SIM' ? (q.bad === 'SIM' ? 'selected-bad' : 'selected-ok') : '';
+          const naoClass = val === 'NÃO' ? (q.bad === 'NÃO' ? 'selected-bad' : 'selected-ok') : '';
+          html += `
+            <div class="q-row">
+              <span class="q-label">${q.label}</span>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn ${simClass}" onclick="setAnswer('${item.id}','${q.key}','SIM','${containerId}')">SIM</button>
+                <button type="button" class="toggle-btn ${naoClass}" onclick="setAnswer('${item.id}','${q.key}','NÃO','${containerId}')">NÃO</button>
+              </div>
+            </div>`;
+        });
+        const obsVal = (state.obs[item.id] || '').replace(/"/g, '&quot;');
+        html += `<input type="text" class="obs-input" placeholder="OBS:" value="${obsVal}" oninput="state.obs['${item.id}']=this.value" />`;
+        card.innerHTML = html;
+        el.appendChild(card);
+      });
+    }
+
+    function setAnswer(itemId, qKey, value, containerId) {
+      state.answers[itemId][qKey] = value;
+      renderGroup(getDefListByContainer(containerId), containerId);
+    }
+
+    function markAllOk(group) {
+      const map = {
+        externa: { list: EXTERNA_DEF, cid: 'list-externa' },
+        lataria: { list: LATARIA_DEF, cid: 'list-lataria' },
+        interna: { list: INTERNA_DEF, cid: 'list-interna' }
+      };
+      const target = map[group];
+      target.list.forEach(item => {
+        item.questions.forEach(q => { state.answers[item.id][q.key] = q.def; });
+      });
+      renderGroup(target.list, target.cid);
+      showToast('Todos os itens marcados como OK!');
+    }
+
+    // FOTOS
+    function handlePhotos(files) {
+      if (!files || !files.length) return;
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              const max = 800;
+              let w = img.width, h = img.height;
+              if (w > max || h > max) {
+                if (w > h) { h = Math.round(h * max / w); w = max; }
+                else { w = Math.round(w * max / h); h = max; }
+              }
+              canvas.width = w; canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              state.photos.push({ data: canvas.toDataURL('image/jpeg', 0.65), caption: '' });
+            } catch {
+              state.photos.push({ data: e.target.result, caption: '' });
+            }
+            renderPhotos();
+          };
+          img.onerror = () => {
+            state.photos.push({ data: e.target.result, caption: '' });
+            renderPhotos();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotos() {
+      const grid = document.getElementById('photo-grid');
+      const empty = document.getElementById('photo-empty');
+      document.getElementById('photo-count').textContent = state.photos.length;
+      grid.innerHTML = '';
+      empty.style.display = state.photos.length ? 'none' : 'block';
+
+      state.photos.forEach((p, i) => {
+        const box = document.createElement('div');
+        box.className = 'photo-card';
+        const cap = (p.caption || '').replace(/"/g, '&quot;');
+        box.innerHTML = `
+          <img src="${p.data}" alt="Foto ${i+1}" onclick="openLightbox(${i})" />
+          <button type="button" class="photo-del" onclick="removePhoto(${i})">✕</button>
+          <input type="text" placeholder="Legenda (ex: Risco porta)" value="${cap}" oninput="state.photos[${i}].caption=this.value" />`;
+        grid.appendChild(box);
+      });
+    }
+
+    function removePhoto(idx) {
+      state.photos.splice(idx, 1);
+      renderPhotos();
+    }
+
+    function openLightbox(idx) {
+      document.getElementById('lightbox-img').src = state.photos[idx].data;
+      document.getElementById('lightbox').classList.add('show');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    // HISTÓRICO
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveInspection() {
+      const rec = {
+        id: state.id || Date.now().toString(),
+        cliente: document.getElementById('v-cliente').value.trim(),
+        data: document.getElementById('v-data').value || todayISO(),
+        tipo: document.getElementById('v-tipo').value.trim(),
+        placa: document.getElementById('v-placa').value.trim().toUpperCase(),
+        cor: document.getElementById('v-cor').value.trim(),
+        answers: state.answers,
+        obs: state.obs,
+        photos: state.photos
+      };
+      const hist = getHistory();
+      const idx = hist.findIndex(h => h.id === rec.id);
+      if (idx >= 0) hist[idx] = rec; else hist.unshift(rec);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
+        state.id = rec.id;
+        updateHistoryCount();
+        showToast('Vistoria salva com sucesso!');
+      } catch {
+        const recNoPhotos = { ...rec, photos: [] };
+        if (idx >= 0) hist[idx] = recNoPhotos; else hist[0] = recNoPhotos;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
+          updateHistoryCount();
+          showToast('Salvo sem fotos (espaço cheio no navegador).');
+        } catch {
+          showToast('Erro ao salvar: espaço do navegador cheio.');
+        }
+      }
+    }
+
+    function updateHistoryCount() {
+      document.getElementById('hist-count').textContent = getHistory().length;
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('hist-list');
+      const hist = getHistory();
+      if (!hist.length) {
+        list.innerHTML = '<p class="empty-msg">Nenhuma vistoria salva ainda.</p>';
+        return;
+      }
+      list.innerHTML = '';
+      hist.forEach(item => {
+        const alerts = ALL_DEFS.filter(d =>
+          d.questions.some(q => item.answers?.[d.id]?.[q.key] === q.bad)
+        ).length;
+        const div = document.createElement('div');
+        div.className = 'hist-item';
+        div.innerHTML = `
+          <div class="hist-top">
+            <span class="hist-plate">${item.placa || 'SEM PLACA'}</span>
+            <span style="font-size:12px;color:${alerts ? '#dc2626' : '#16a34a'};font-weight:700;">
+              ${alerts ? alerts + ' alerta(s)' : 'Tudo OK'}
+            </span>
+          </div>
+          ${item.cliente ? `<div class="hist-client">👤 ${item.cliente}</div>` : ''}
+          <div class="hist-meta">
+            ${formatDateBR(item.data)} • ${item.tipo || '-'} • ${item.cor || '-'} • ${item.photos?.length || 0} foto(s)
+          </div>
+          <div class="hist-actions">
+            <button class="btn-open" onclick="loadInspection('${item.id}')">Abrir / Editar</button>
+            <button class="btn-del" onclick="deleteInspection('${item.id}')">Excluir</button>
+          </div>`;
+        list.appendChild(div);
+      });
+    }
+
+    function loadInspection(id) {
+      const rec = getHistory().find(h => h.id === id);
+      if (!rec) return;
+      state = {
+        id: rec.id,
+        answers: JSON.parse(JSON.stringify(rec.answers || {})),
+        obs: JSON.parse(JSON.stringify(rec.obs || {})),
+        photos: JSON.parse(JSON.stringify(rec.photos || []))
+      };
+      ensureDefaults();
+      document.getElementById('v-cliente').value = rec.cliente || '';
+      document.getElementById('v-data').value = rec.data || todayISO();
+      document.getElementById('v-tipo').value = rec.tipo || '';
+      document.getElementById('v-placa').value = rec.placa || '';
+      document.getElementById('v-cor').value = rec.cor || '';
+      renderGroup(EXTERNA_DEF, 'list-externa');
+      renderGroup(LATARIA_DEF, 'list-lataria');
+      renderGroup(INTERNA_DEF, 'list-interna');
+      renderPhotos();
+      switchTab('form');
+      showToast('Vistoria carregada!');
+    }
+
+    function deleteInspection(id) {
+      if (!confirm('Excluir esta vistoria do histórico?')) return;
+      const hist = getHistory().filter(h => h.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
+      updateHistoryCount();
+      renderHistory();
+      showToast('Vistoria excluída.');
+    }
+
+    function resetForm() {
+      if (!confirm('Iniciar uma nova vistoria em branco?')) return;
+      initState();
+      renderGroup(EXTERNA_DEF, 'list-externa');
+      renderGroup(LATARIA_DEF, 'list-lataria');
+      renderGroup(INTERNA_DEF, 'list-interna');
+      renderPhotos();
+      switchTab('form');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('view-form').style.display = tab === 'form' ? 'block' : 'none';
+      document.getElementById('view-hist').style.display = tab === 'hist' ? 'block' : 'none';
+      document.getElementById('tab-form').classList.toggle('active', tab === 'form');
+      document.getElementById('tab-hist').classList.toggle('active', tab === 'hist');
+      if (tab === 'hist') renderHistory();
+    }
+
+    // RELATÓRIO TEXTO / WHATSAPP
+    function buildReportText() {
+      const cliente = document.getElementById('v-cliente').value.trim() || '-';
+      const data = formatDateBR(document.getElementById('v-data').value);
+      const tipo = document.getElementById('v-tipo').value.trim() || '-';
+      const placa = document.getElementById('v-placa').value.trim().toUpperCase() || '-';
+      const cor = document.getElementById('v-cor').value.trim() || '-';
+
+      let lines = [
+        '*LAVA RÁPIDO O PAULINHO*',
+        'Lavagem em Geral e Higienização',
+        '━━━━━━━━━━━━━━━━━━━━',
+        `👤 *Cliente:* ${cliente}`,
+        `📅 *Data:* ${data}`,
+        `🚗 *Veículo:* ${tipo}`,
+        `🔢 *Placa:* ${placa}`,
+        `🎨 *Cor:* ${cor}`
+      ];
+
+      const addSection = (title, list) => {
+        lines.push('', `*${title}*`);
+        list.forEach(item => {
+          const qs = item.questions.map(q => {
+            const val = state.answers[item.id][q.key];
+            return `${q.label} ${val}${val === q.bad ? ' ⚠️' : ' ✅'}`;
+          }).join(' | ');
+          lines.push(`• *${item.name}* ${qs}`);
+          if (state.obs[item.id]?.trim()) lines.push(`  _OBS:_ ${state.obs[item.id].trim()}`);
+        });
+      };
+
+      addSection('PARTE EXTERNA', EXTERNA_DEF);
+      addSection('LATARIA EXTERNA', LATARIA_DEF);
+      addSection('PARTE INTERNA', INTERNA_DEF);
+
+      if (state.photos.length) {
+        lines.push('', `📷 *Fotos registradas:* ${state.photos.length}`);
+        state.photos.forEach((p, i) => {
+          if (p.caption?.trim()) lines.push(`  ${i+1}. ${p.caption.trim()}`);
+        });
+      }
+      return lines.join('\n');
+    }
+
+    function openReport() {
+      document.getElementById('report-text').value = buildReportText();
+      document.getElementById('report-modal').classList.add('show');
+    }
+
+    function copyReport() {
+      const txt = document.getElementById('report-text').value;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Relatório copiado!'));
+      } else {
+        document.getElementById('report-text').select();
+        document.execCommand('copy');
+        showToast('Relatório copiado!');
+      }
+    }
+
+    function sendWhatsAppText() {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(document.getElementById('report-text').value);
+      window.open(url, '_blank');
+    }
+
+    // PDF (jsPDF + Fallback Impressão)
+    function createPdfDoc() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cliente = document.getElementById('v-cliente').value.trim() || '-';
+      const data = formatDateBR(document.getElementById('v-data').value);
+      const tipo = document.getElementById('v-tipo').value.trim() || '-';
+      const placa = document.getElementById('v-placa').value.trim().toUpperCase() || '-';
+      const cor = document.getElementById('v-cor').value.trim() || '-';
+
+      let y = 14;
+      doc.setFillColor(15, 43, 70);
+      doc.rect(0, 0, 210, 24, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(16);
+      doc.setFont(undefined, 'bold');
+      doc.text('LAVA RÁPIDO O PAULINHO', 105, 11, { align: 'center' });
+      doc.setFontSize(9.5);
+      doc.setFont(undefined, 'normal');
+      doc.text('LAVAGEM EM GERAL E HIGIENIZAÇÃO • LISTA DE RECEBIMENTO DO VEÍCULO', 105, 18, { align: 'center' });
+
+      y = 32;
+      doc.setTextColor(15, 23, 42);
+      doc.setDrawColor(203, 213, 225);
+      doc.rect(12, y - 5, 186, 22);
+      doc.setFontSize(10);
+      doc.setFont(undefined, 'bold');
+      doc.text(`CLIENTE: ${cliente}`, 16, y + 1);
+      doc.text(`DATA: ${data}`, 16, y + 7);
+      doc.text(`PLACA: ${placa}`, 110, y + 7);
+      doc.text(`VEÍCULO: ${tipo}`, 16, y + 13);
+      doc.text(`COR: ${cor}`, 110, y + 13);
+      y += 24;
+
+      const drawSection = (title, list) => {
+        if (y > 265) { doc.addPage(); y = 16; }
+        doc.setFillColor(226, 232, 240);
+        doc.rect(12, y, 186, 7, 'F');
+        doc.setFontSize(10);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(15, 43, 70);
+        doc.text(title, 15, y + 5);
+        y += 11;
+
+        list.forEach(item => {
+          const alert = isAlert(item);
+          const obs = state.obs[item.id]?.trim();
+          const rowH = obs ? 10.5 : 6.8;
+          if (y + rowH > 278) { doc.addPage(); y = 16; }
+
+          doc.setFontSize(9);
+          doc.setFont(undefined, 'bold');
+          doc.setTextColor(alert ? 185 : 15, alert ? 28 : 23, alert ? 28 : 42);
+          doc.text(item.name, 14, y);
+
+          const statusText = item.questions.map(q => `${q.label} ${state.answers[item.id][q.key]}`).join('  |  ');
+          doc.setFont(undefined, alert ? 'bold' : 'normal');
+          doc.text(statusText, 196, y, { align: 'right' });
+
+          if (obs) {
+            doc.setFontSize(8.2);
+            doc.setFont(undefined, 'italic');
+            doc.setTextColor(71, 85, 105);
+            doc.text(`OBS: ${obs}`, 16, y + 4.3, { maxWidth: 178 });
+          }
+
+          doc.setDrawColor(226, 232, 240);
+          doc.line(12, y + rowH - 4, 198, y + rowH - 4);
+          y += rowH;
+        });
+        y += 4;
+      };
+
+      drawSection('PARTE EXTERNA', EXTERNA_DEF);
+      drawSection('LATARIA EXTERNA', LATARIA_DEF);
+      drawSection('PARTE INTERNA', INTERNA_DEF);
+
+      if (state.photos.length) {
+        if (y > 235) { doc.addPage(); y = 16; }
+        doc.setFillColor(226, 232, 240);
+        doc.rect(12, y, 186, 7, 'F');
+        doc.setFontSize(10);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(15, 43, 70);
+        doc.text(`REGISTRO FOTOGRÁFICO (${state.photos.length})`, 15, y + 5);
+        y += 11;
+
+        let col = 0;
+        const imgW = 88, imgH = 58;
+        state.photos.forEach((p, idx) => {
+          if (col === 0 && y + imgH + 12 > 282) { doc.addPage(); y = 16; }
+          const x = col === 0 ? 12 : 110;
+          try {
+            const fmt = p.data.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+            doc.addImage(p.data, fmt, x, y, imgW, imgH);
+          } catch {}
+          doc.setFontSize(8);
+          doc.setFont(undefined, 'normal');
+          doc.setTextColor(51, 65, 85);
+          doc.text(`Foto ${idx+1}${p.caption ? ': ' + p.caption : ''}`, x, y + imgH + 4, { maxWidth: imgW });
+          if (col === 1) { col = 0; y += imgH + 10; } else { col = 1; }
+        });
+        if (col === 1) y += imgH + 10;
+      }
+
+      if (y > 260) { doc.addPage(); y = 26; } else { y += 16; }
+      doc.setDrawColor(15, 23, 42);
+      doc.line(18, y, 92, y);
+      doc.line(118, y, 192, y);
+      doc.setFontSize(8.5);
+      doc.setTextColor(51, 65, 85);
+      doc.text(cliente !== '-' ? `Assinatura: ${cliente}` : 'Assinatura do Cliente', 55, y + 5, { align: 'center' });
+      doc.text('Responsável / Lava Rápido', 155, y + 5, { align: 'center' });
+
+      const cleanPlaca = placa.replace(/[^A-Z0-9]/g, '') || 'veiculo';
+      const dateStr = document.getElementById('v-data').value || todayISO();
+      return { doc, filename: `vistoria-${cleanPlaca}-${dateStr}.pdf` };
+    }
+
+    function generatePDF(mode = 'download') {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('Biblioteca PDF offline. Abrindo modo de impressão...');
+        printInspection();
+        return;
+      }
+      try {
+        const { doc, filename } = createPdfDoc();
+        doc.save(filename);
+        showToast('PDF baixado na pasta Downloads!');
+      } catch (err) {
+        console.error(err);
+        showToast('Erro no PDF direto. Abrindo impressão...');
+        printInspection();
+      }
+    }
+
+    async function sharePdfWhatsApp() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        sendWhatsAppText();
+        return;
+      }
+      try {
+        const { doc, filename } = createPdfDoc();
+        const blob = doc.output('blob');
+        const file = new File([blob], filename, { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Vistoria Lava Rápido O Paulinho',
+            text: buildReportText()
+          });
+        } else {
+          doc.save(filename);
+          showToast('PDF baixado! Abrindo WhatsApp...');
+          sendWhatsAppText();
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          showToast('Não foi possível compartilhar o arquivo. Enviando texto...');
+          sendWhatsAppText();
+        }
+      }
+    }
+
+    function printInspection() {
+      const cliente = document.getElementById('v-cliente').value.trim() || '-';
+      const data = formatDateBR(document.getElementById('v-data').value);
+      const tipo = document.getElementById('v-tipo').value.trim() || '-';
+      const placa = document.getElementById('v-placa').value.trim().toUpperCase() || '-';
+      const cor = document.getElementById('v-cor').value.trim() || '-';
+
+      const rowsHtml = list => list.map(item => {
+        const alert = isAlert(item);
+        const st = item.questions.map(q => `${q.label} ${state.answers[item.id][q.key]}`).join(' | ');
+        const obs = state.obs[item.id]?.trim() || '-';
+        return `<tr>
+          <td><strong>${item.name}</strong></td>
+          <td class="${alert ? 'p-alert' : ''}">${st}</td>
+          <td>${obs}</td>
+        </tr>`;
+      }).join('');
+
+      const photosHtml = state.photos.length ? `
+        <div class="p-sec">REGISTRO FOTOGRÁFICO (${state.photos.length})</div>
+        <div class="p-photos">
+          ${state.photos.map((p, i) => `<div class="p-photo-box"><img src="${p.data}" /><p><strong>Foto ${i+1}:</strong> ${p.caption || ''}</p></div>`).join('')}
+        </div>` : '';
+
+      document.getElementById('print-area').innerHTML = `
+        <div class="p-header">
+          <h1>LAVA RÁPIDO O PAULINHO</h1>
+          <p>Lavagem em Geral e Higienização • Lista de Recebimento do Veículo</p>
+        </div>
+        <div class="p-info">
+          <div style="grid-column: span 2;"><strong>Cliente:</strong> ${cliente}</div>
+          <div><strong>Data:</strong> ${data}</div>
+          <div><strong>Placa:</strong> ${placa}</div>
+          <div><strong>Tipo de Veículo:</strong> ${tipo}</div>
+          <div><strong>Cor:</strong> ${cor}</div>
+        </div>
+        <div class="p-sec">PARTE EXTERNA</div>
+        <table class="p-table"><thead><tr><th>Item</th><th>Situação</th><th>OBS</th></tr></thead><tbody>${rowsHtml(EXTERNA_DEF)}</tbody></table>
+        <div class="p-sec">LATARIA EXTERNA</div>
+        <table class="p-table"><thead><tr><th>Item</th><th>Situação</th><th>OBS</th></tr></thead><tbody>${rowsHtml(LATARIA_DEF)}</tbody></table>
+        <div class="p-sec">PARTE INTERNA</div>
+        <table class="p-table"><thead><tr><th>Item</th><th>Situação</th><th>OBS</th></tr></thead><tbody>${rowsHtml(INTERNA_DEF)}</tbody></table>
+        ${photosHtml}
+        <div class="p-sign">
+          <div class="p-line">${cliente !== '-' ? `Assinatura: ${cliente}` : 'Assinatura do Cliente'}</div>
+          <div class="p-line">Responsável / Lava Rápido</div>
+        </div>`;
+      window.print();
+    }
+
+    initState();
+    renderGroup(EXTERNA_DEF, 'list-externa');
+    renderGroup(LATARIA_DEF, 'list-lataria');
+    renderGroup(INTERNA_DEF, 'list-interna');
+    renderPhotos();
+    updateHistoryCount();
+  </script>
+   if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+</body>
+</html>
